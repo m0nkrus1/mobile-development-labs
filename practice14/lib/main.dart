@@ -1,11 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
-import 'core/api/api_client.dart';
+import 'core/api/api_client_factory.dart';
 import 'core/env.dart';
 import 'core/storage/flutter_secure_store.dart';
 import 'core/storage/secure_store.dart';
@@ -32,7 +31,7 @@ Future<void> main() async {
   final UserRepository repo = Env.useFakes
       ? FakeUserRepository()
       : HttpUserRepository(
-          ApiClient(http.Client(), const FlutterSecureStore(), host: host),
+          createApiClient(store, host: host),
           FileUsersCache(),
         );
 
