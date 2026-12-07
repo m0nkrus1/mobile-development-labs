@@ -106,3 +106,36 @@ After pushing to GitHub and creating the `v1.0.1+2` release, capture the release
 ```sh
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --screenshot=docs/screenshot_release_page.png --window-size=1280,900 https://github.com/m0nkrus1/mobile-development-labs/releases/tag/v1.0.1+2
 ```
+
+
+---
+
+# Practice 15 — Interview Day NOTES
+
+## GitHub Profile Checklist (Action Required by Rauan)
+- [ ] **Name**: Set display name to `Rauan` (or full name) on GitHub.
+- [ ] **Photo**: Upload a clear, well-lit headshot.
+- [ ] **Bio**: Set one-line bio to `Flutter developer · KBTU · 2026`.
+- [ ] **Pinned repositories**: Pin `mobile-development-labs` (or `practice14` if split) + one cleaned practice repo with a clear README and screenshots.
+- [ ] **Contribution graph**: Check how the last 6 months look in a private/incognito window; ensure commits are linked to your GitHub email.
+
+## 90-Second Profile Notes (Private Window)
+- **My profile (`https://github.com/m0nkrus1`)**:
+  - First impression in 5 seconds: `<fill after viewing in private window>`
+  - Pinned repos clear? `<yes/no + what to fix>`
+  - Bio & photo present? `<yes/no>`
+- **Classmate's profile (`https://github.com/<classmate>`)**:
+  - What stood out immediately: `<fill after peer review>`
+  - One thing they did well that I should copy: `<fill>`
+  - One thing that was confusing or missing: `<fill>`
+
+## Recording Notes (Two Things to Change)
+1. `<Change 1 after watching my 1-minute story recording — e.g., pacing / filler words / eye contact>`
+2. `<Change 2 after watching my 1-minute story recording — e.g., name the concrete file/metric earlier>`
+
+## Warm-Up Timings (20-Minute Drills)
+- **Warm-up 1 (`warmups/warmup1_counter`)**: `<time> min — how far I got / where I stalled>`
+- **Warm-up 2 (`warmups/warmup2_list`) — Attempt 1**: `<time> min`
+- **Warm-up 2 (`warmups/warmup2_list`) — Attempt 2**: `<time> min` (difference: `<diff> min`)
+- **Warm-up 3 (`warmups/warmup3_form`)**: `<time> min — how far I got / where I stalled>`
+- **Minute-18 interviewer line**: *"With two minutes left, I have the four-state switch, repository injection, and retry wired up; the only remaining piece is adding the widget test for the error state, which I can outline or finish next."*

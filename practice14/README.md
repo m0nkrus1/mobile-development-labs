@@ -1,41 +1,56 @@
-# users_api (Users)
+# Users (`users_api`)
 
-Practice 14 — app identity, environment config, launcher icon & splash screen, About screen, obfuscated & signed split release APKs.
+A multi-screen Flutter client for a REST API with `Provider` state management, offline JSON cache, secure token storage, environment configs, and a signed, obfuscated release APK.
 
-## Run & Build Commands
+## Screenshots
+
+| Users list | Offline cache banner |
+| --- | --- |
+| ![Users list](docs/list.png) | ![Offline mode](docs/offline.png) |
+
+> **Note:** Screenshots are pending capture on a physical Android device or emulator (none connected during build). Capture them with:
+> ```sh
+> adb install -r releases/1.0.1+2/app-arm64-v8a-release.apk
+> adb exec-out screencap -p > docs/list.png
+> # Enable airplane mode to trigger offline cache banner, then:
+> adb exec-out screencap -p > docs/offline.png
+> ```
+
+## Run it
 
 ```sh
-# 1. Default (local env, real API)
-flutter run
+flutter pub get
 
-# 2. Offline / fake data
+# Offline / fake repository (no network needed)
 flutter run --dart-define=USE_FAKES=true
 
-# 3. Local env file
+# Real API with local env
 flutter run --dart-define-from-file=env/local.json
 
-# 4. Signed release APK with prod env
-flutter build apk --release --dart-define-from-file=env/prod.json
+# Signed, obfuscated split release APKs with prod env
+flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols --dart-define-from-file=env/prod.json
 ```
 
-## 14-Box Pre-Release Checklist
+**Release APK:** [`releases/1.0.1+2/app-arm64-v8a-release.apk`](releases/1.0.1+2/app-arm64-v8a-release.apk) · GitHub Release (pending push): `https://github.com/m0nkrus1/mobile-development-labs/releases/tag/v1.0.1+2`
 
-- [x] `applicationId` & `namespace` set to `kz.rauan.users` (`build.gradle.kts`)
-- [x] `version` bumped to `1.0.1+2` (`pubspec.yaml`)
-- [x] Upload keystore outside repo and gitignored (`.gitignore`)
-- [x] `key.properties` gitignored and never in git history (`git log`)
-- [x] Release signing config wired (`signingConfigs.create("release")`)
-- [x] `isMinifyEnabled = true` and `isShrinkResources = true` (`build.gradle.kts`)
-- [x] `INTERNET` permission declared (`AndroidManifest.xml`)
-- [x] App label set to `"Users"` (`AndroidManifest.xml` & `Info.plist`)
-- [x] `fromEnvironment` isolated to `lib/core/env.dart` (`grep`)
-- [x] `env/local.json` and `env/prod.json` present (`env/`)
-- [x] `AboutScreen` with `package_info_plus` & `showLicensePage` (`about_screen.dart`)
-- [x] Developer host switch gated by `kDebugMode` (`settings_screen.dart`)
-- [x] Launcher icon & Android 12 splash generated (`flutter_launcher_icons` / `flutter_native_splash`)
-- [x] Split release APK built with `--obfuscate --split-debug-info` & verified (`apksigner`)
+## Architecture (five lines)
 
-## GitHub Release
+1. `lib/main.dart` wires dependencies at startup (`Env`, `SharedPreferencesAsync`, `FlutterSecureStore`, `ApiClient`, `FileUsersCache`, and `HttpUserRepository` or `FakeUserRepository`) into a root `MultiProvider`.
+2. `lib/core/` holds cross-feature infrastructure: compile-time `Env` (`lib/core/env.dart`), `ApiClient` + typed `ApiException` hierarchy (`lib/core/api/`), and `SecureStore` / `FlutterSecureStore` (`lib/core/storage/`).
+3. `lib/features/users/` implements the `UserRepository` interface (`HttpUserRepository` with `FileUsersCache` fallback on `NoConnectionException`), `UsersModel` (`ChangeNotifier`), and `UsersScreen` + extracted widgets.
+4. `lib/features/auth/`, `profile/`, and `settings/` encapsulate login (`AuthModel` + `LoginScreen`), avatar picking (`ProfileScreen`), theme/city/dev-host preferences (`SettingsModel` + `SettingsScreen`), and `AboutScreen`.
+5. `test/` verifies JSON parsing, repository error/cache behavior, `UsersModel` state transitions, and `UsersScreen` offline retry UI using fakes (`15` tests passing via `flutter test`).
 
-Pending push and tag creation:
-`https://github.com/m0nkrus1/mobile-development-labs/releases/tag/v1.0.1+2`
+## Tests
+
+```sh
+flutter test   # 15 tests passing
+flutter analyze # 0 issues
+```
+
+## Team
+
+| Role | Name |
+| --- | --- |
+| Owner | Rauan |
+| Reviewer | *TBD (classmate)* |
