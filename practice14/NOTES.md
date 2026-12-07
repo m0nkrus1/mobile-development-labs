@@ -139,3 +139,7 @@ After pushing to GitHub and creating the `v1.0.1+2` release, capture the release
 - **Warm-up 2 (`warmups/warmup2_list`) — Attempt 2**: `<time> min` (difference: `<diff> min`)
 - **Warm-up 3 (`warmups/warmup3_form`)**: `<time> min — how far I got / where I stalled>`
 - **Minute-18 interviewer line**: *"With two minutes left, I have the four-state switch, repository injection, and retry wired up; the only remaining piece is adding the widget test for the error state, which I can outline or finish next."*
+
+
+## Screenshots
+Captured from Android emulator AVD practice14_test (API 35, arm64-v8a) on 2026-12-07. Real-phone screenshots pending if required by the course.

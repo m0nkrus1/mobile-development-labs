@@ -1,0 +1,56 @@
+% TODO: Replace rauan@example.com and linkedin.com/in/rauan-placeholder with your real contact info before sending.
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\newcommand{\cvsection}[1]{%
+  \vspace{8pt}%
+  {\large\bfseries\uppercase{#1}}%
+  \vspace{2pt}\hrule\vspace{5pt}%
+}
+
+\begin{document}
+
+{\LARGE\bfseries Rauan} \\[4pt]
+Almaty, Kazakhstan $\cdot$
+\href{mailto:rauan@example.com}{rauan@example.com} $\cdot$
+\href{https://github.com/m0nkrus1}{github.com/m0nkrus1} $\cdot$
+\href{https://linkedin.com/in/rauan-placeholder}{linkedin.com/in/rauan-placeholder}
+
+\cvsection{Education}
+\textbf{Kazakh-British Technical University (KBTU)} \hfill Almaty $\cdot$ Expected 2026 \\
+B.S. in Computer Science / Software Engineering --- Mobile Development track.
+
+\cvsection{Projects}
+\textbf{Students app (\texttt{users\_api}) --- Flutter.}
+Multi-screen client for a REST API with \texttt{Provider} state management, offline cache,
+secure token storage, 15 unit/widget tests, and a signed release APK.
+\url{https://github.com/m0nkrus1/mobile-development-labs}
+
+\cvsection{Skills --- Keep (verified in \texttt{practice14/lib/})}
+{\raggedright\sloppy
+\begin{itemize}
+  \setlength{\itemsep}{2pt}
+  \item \textbf{Dart \& Flutter UI:} Material 3 theming, extracted widgets, form validation (\texttt{lib/app.dart}).
+  \item \textbf{State Management:} \texttt{ChangeNotifier}, \texttt{MultiProvider}, \texttt{watch}/\texttt{read}/\texttt{select} (\texttt{lib/features/users/users\_model.dart}).
+  \item \textbf{Networking \& Errors:} \texttt{ApiClient} with timeouts and sealed \texttt{ApiException} (\texttt{lib/core/api/api\_client.dart}).
+  \item \textbf{Offline Cache \& Repositories:} Interface-backed repository with JSON file fallback (\texttt{lib/features/users/user\_repository.dart}).
+  \item \textbf{Local \& Secure Storage:} \texttt{FlutterSecureStorage} for tokens, \texttt{SharedPreferencesAsync} for settings (\texttt{lib/core/storage/flutter\_secure\_store.dart}).
+  \item \textbf{Environment \& Release Config:} Compile-time \texttt{Env} flags, \texttt{package\_info\_plus} About screen (\texttt{lib/core/env.dart}).
+\end{itemize}
+}
+
+\cvsection{Skills --- Learning}
+{\raggedright\sloppy
+\begin{itemize}
+  \setlength{\itemsep}{2pt}
+  \item CI/CD pipelines for Flutter (GitHub Actions, Fastlane)
+  \item Google Play App Signing and staged rollouts
+  \item Riverpod / Bloc state management and GraphQL / WebSocket clients
+\end{itemize}
+}
+
+\end{document}

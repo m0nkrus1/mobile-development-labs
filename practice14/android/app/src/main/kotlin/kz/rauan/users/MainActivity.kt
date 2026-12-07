@@ -1,4 +1,4 @@
-package com.example.users_api
+package kz.rauan.users
 
 import io.flutter.embedding.android.FlutterActivity
 
